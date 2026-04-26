@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kad Digital foryou</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --navy: #0f172a; --gold: #c5a059; --soft-gold: #f3e5ab; }
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--navy);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--gold);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.3;
+            animation: drift linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .start-btn {
+            background: none;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border-radius: 50px;
+        }
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 25px;
+            background: radial-gradient(circle at center, #162641 0%, #0a111f 100%);
+        }
+
+        .content-container {
+            max-width: 400px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1.2s;
+        }
+
+        .content-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .title-main {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--soft-gold);
+        }
+
+        .name-tag {
+            font-family: 'Cinzel';
+            font-size: 11px;
+            color: var(--gold);
+            margin-top: 15px;
+            letter-spacing: 3px;
+        }
+
+        .timer-box {
+            background: rgba(0,0,0,0.4);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .t-num { font-size: 22px; color: var(--soft-gold); }
+        .t-lab { font-size: 8px; color: var(--gold); }
+
+        .wish-text {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #25d366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+        }
+
+        .footer-note {
+            font-size: 10px;
+            color: var(--gold);
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="petals-container"></div>
+
+<div id="overlay">
+    <button class="start-btn" onclick="startApp()">BUKA KAD ✨</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<section class="page">
+    <div class="content-container" id="content1">
+        <h1 class="title-main">Selamat Hari Jadi</h1>
+        <div class="name-tag">rahsiaaaaaaa</div>
+    </div>
+</section>
+
+<section class="page">
+    <div class="content-container" id="content2">
+
+        <div class="timer-box">
+            <div><span id="d" class="t-num">000</span><div class="t-lab">Hari</div></div>
+            <div><span id="h" class="t-num">00</span><div class="t-lab">Jam</div></div>
+            <div><span id="m" class="t-num">00</span><div class="t-lab">Min</div></div>
+            <div><span id="s" class="t-num">00</span><div class="t-lab">Saat</div></div>
+        </div>
+
+        <div class="wish-text">
+            Barakallah Fii Umrik. Alhamdulillah, <b>I'm very proud of you</b> kerana dah bertahan hingga akhir SPM.<br><br>
+            Semoga perjalanan awak sentiasa diberkati. Jangan lupa doa, selawat dan jaga solat.
+        </div>
+
+        <a href="https://wa.me/60108337298" class="wa-btn">
+            Hantar Mesej 💬
+        </a>
+
+        <div class="footer-note">
+            dari seseorang yang mendoakanmu diam-diam.
+        </div>
+
+    </div>
+</section>
+
+<script>
+function startApp() {
+    document.getElementById("overlay").style.display = "none";
+    document.getElementById("content1").classList.add("visible");
+
+    document.getElementById("bgMusic").play().catch(()=>{});
+
+    setTimeout(() => {
+        window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+        document.getElementById("content2").classList.add("visible");
+    }, 3000);
+}
+
+const target = new Date("Jan 10, 2027 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = target - now;
+
+    document.getElementById("d").innerText = Math.floor(diff / 86400000);
+    document.getElementById("h").innerText = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById("m").innerText = Math.floor((diff % 3600000) / 60000);
+    document.getElementById("s").innerText = Math.floor((diff % 60000) / 1000);
+}, 1000);
+</script>
+
+</body>
+</html>
